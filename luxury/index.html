@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BuildPro | Luxury Builder</title>
+  <meta name="description" content="Luxury construction and premium remodeling. White-glove process, detail-first finishes, and a clean professional build." />
+
+  <style>
+    :root{
+      --bg:#fbfcff;
+      --paper:#ffffff;
+      --ink:#0b1220;
+      --muted:#5c6b82;
+      --line:#e7edf6;
+      --soft:#f2f7ff;
+
+      --blue:#2b6ff7;      /* premium blue */
+      --sage:#22c55e;      /* clean green */
+      --gold:#f0b429;      /* warm luxury accent */
+
+      --radius:22px;
+      --shadow: 0 22px 80px rgba(11,18,32,.10);
+      --shadow2: 0 30px 110px rgba(11,18,32,.14);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(1000px 520px at 12% -10%, rgba(43,111,247,.10), transparent 60%),
+        radial-gradient(1000px 520px at 88% 0%, rgba(34,197,94,.08), transparent 60%),
+        var(--bg);
+      font-family: ui-serif, Georgia, "Times New Roman", Times, serif;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 22px}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:60;
+      background:rgba(255,255,255,.84);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--line);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;gap:12px;flex-wrap:wrap;
+    }
+    .brand{font-weight:950;letter-spacing:.2px}
+    .menu{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-weight:700;font-size:14px}
+    .menu a{padding:8px 10px;border-radius:999px;transition:background .18s ease}
+    .menu a:hover{background:rgba(43,111,247,.08)}
+    .cta{
+      padding:10px 14px;border-radius:999px;
+      background:linear-gradient(135deg,var(--blue),var(--sage));
+      color:white;font-weight:950;
+      box-shadow: 0 18px 60px rgba(43,111,247,.18);
+    }
+
+    /* HERO */
+    .hero{padding:62px 0 10px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 980px){ .hero-grid{grid-template-columns:1fr} }
+
+    .hero-card{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:34px;
+      overflow:hidden;
+      position:relative;
+    }
+    .kicker{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:var(--soft);
+      color:#15335f;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      font-weight:850;
+      font-size:12px;
+      width: fit-content;
+    }
+    .kicker .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 0 5px rgba(240,180,41,.14);
+    }
+
+    h1{
+      margin:14px 0 12px;
+      font-size: clamp(36px, 4.2vw, 56px);
+      line-height:1.02;
+      letter-spacing:-.7px;
+    }
+    .lead{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.75;
+      max-width:65ch;
+      margin:0;
+    }
+    .hero-actions{
+      margin-top:18px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    .btn{
+      padding:12px 14px;border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:950;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow: var(--shadow)}
+    .btn.primary{border:none;color:white;background:linear-gradient(135deg,var(--blue),var(--sage))}
+
+    /* Fancy image panel */
+    .hero-art{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(43,111,247,.12), rgba(34,197,94,.08)),
+        radial-gradient(900px 320px at 35% 18%, rgba(255,255,255,.60), transparent 60%);
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-art:before{
+      content:"";
+      position:absolute;inset:-60px;
+      background:radial-gradient(closest-side, rgba(255,255,255,.55), transparent 65%);
+      animation: floaty 7s ease-in-out infinite;
+      transform:translateX(-12px);
+    }
+    @keyframes floaty{50%{transform:translateX(22px) translateY(10px)}}
+    .art-cap{
+      position:absolute;left:18px;right:18px;bottom:18px;
+      background:rgba(255,255,255,.88);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    .art-cap b{display:block}
+    .art-cap span{color:var(--muted);font-size:13px}
+
+    /* Sections */
+    .section{padding:92px 0}
+    .section h2{
+      margin:0 0 10px;
+      font-size: clamp(24px, 3vw, 38px);
+      letter-spacing:-.35px;
+    }
+    .section p{margin:0;color:var(--muted);max-width:82ch;line-height:1.85}
+
+    /* Editorial grid (very different layout) */
+    .ed-grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media(max-width:980px){.ed-grid{grid-template-columns:1fr}}
+    .box{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: 0 18px 70px rgba(11,18,32,.08);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .box:hover{transform:translateY(-6px);box-shadow: var(--shadow2)}
+    .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;}
+    .tag{
+      font-size:12px;font-weight:900;color:#15335f;
+      padding:7px 10px;border-radius:999px;
+      background:var(--soft);
+      border:1px solid var(--line);
+    }
+
+    /* Gallery (masonry-ish) */
+    .gallery{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap:14px;
+    }
+    @media(max-width:980px){.gallery{grid-template-columns:1fr}}
+    .tile{
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.65), rgba(255,255,255,.12)),
+        linear-gradient(135deg, rgba(43,111,247,.14), rgba(34,197,94,.08));
+      min-height:220px;
+      position:relative;
+      overflow:hidden;
+      box-shadow: 0 16px 60px rgba(11,18,32,.08);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .tile.tall{min-height:340px}
+    .tile:hover{transform:translateY(-6px);box-shadow: var(--shadow2)}
+    .tile b{
+      position:absolute;left:14px;bottom:14px;
+      background:rgba(255,255,255,.90);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:10px 12px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    /* Reviews */
+    .reviews{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:16px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    .review{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px;
+      box-shadow: 0 14px 50px rgba(11,18,32,.07);
+      transition: transform .22s ease;
+    }
+    .review:hover{transform:translateY(-6px)}
+    .stars{color:var(--gold);font-weight:950;letter-spacing:1px}
+    .who{margin-top:10px;color:var(--muted);font-size:13px}
+
+    /* Inquiry form */
+    .form{
+      margin-top:18px;
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: 0 18px 70px rgba(11,18,32,.08);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+    form{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media(max-width:980px){form{grid-template-columns:1fr}}
+    input,select,textarea{
+      padding:12px;border-radius:14px;border:1px solid var(--line);background:#fff;
+      font-size:14px;
+    }
+    textarea{grid-column:1/-1;min-height:120px}
+    button{
+      grid-column:1/-1;
+      border:none;border-radius:14px;
+      padding:14px 16px;
+      font-weight:950;color:#fff;
+      background:linear-gradient(135deg,var(--blue),var(--sage));
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    button:hover{transform:translateY(-2px);box-shadow: var(--shadow)}
+
+    footer{
+      border-top:1px solid var(--line);
+      padding:34px 0;
+      color:var(--muted);
+      background:rgba(255,255,255,.70);
+      backdrop-filter: blur(10px);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    /* animations */
+    .fade{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
+    .fade.in{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">BuildPro Luxury</div>
+      <div class="menu">
+        <a href="#services">Services</a>
+        <a href="#work">Featured Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#inquire">Inquire</a>
+      </div>
+      <a class="cta" href="#inquire">Request a consult</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-card fade">
+        <div class="kicker"><span class="dot"></span> Premium remodels • Custom builds • White-glove process</div>
+        <h1>Crafted construction, refined finishes.</h1>
+        <p class="lead">
+          For clients who value detail, communication, and a clean, professional build.
+          We manage scope, schedule, and finishes with a premium standard.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#inquire">Start a project</a>
+          <a class="btn" href="#work">View featured work</a>
+        </div>
+        <div class="tags" style="margin-top:16px">
+          <span class="tag">Licensed & insured</span>
+          <span class="tag">Warranty-backed</span>
+          <span class="tag">Permits handled</span>
+        </div>
+      </div>
+
+      <div class="hero-art fade">
+        <div class="art-cap">
+          <b>Featured: Kitchen remodel + structural rework</b>
+          <span>4–6 weeks • full scope management • premium finishes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="fade">Services</h2>
+      <p class="fade">Luxury layouts use fewer, stronger blocks with more white space and a premium tone.</p>
+
+      <div class="ed-grid">
+        <div class="box fade">
+          <h3 style="margin:0 0 10px">High-end remodeling</h3>
+          <p>Kitchen, bath, basement, and whole-home renovations with a detail-first approach.</p>
+          <div class="tags">
+            <span class="tag">Design coordination</span>
+            <span class="tag">Premium finishes</span>
+            <span class="tag">Clean job site</span>
+          </div>
+        </div>
+
+        <div class="box fade">
+          <h3 style="margin:0 0 10px">Additions & builds</h3>
+          <p>Room additions, conversions, and structural improvements with permits handled.</p>
+          <div class="tags">
+            <span class="tag">Engineering</span>
+            <span class="tag">Permits</span>
+            <span class="tag">Inspections</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" style="background:linear-gradient(180deg, rgba(242,247,255,.0), rgba(242,247,255,.75))">
+    <div class="container">
+      <h2 class="fade">Featured work</h2>
+      <p class="fade">Premium contractor sites often show projects like an editorial gallery.</p>
+
+      <div class="gallery">
+        <div class="tile tall fade"><b>Kitchen remodel</b></div>
+        <div class="tile fade"><b>Bath upgrade</b></div>
+        <div class="tile fade"><b>Basement finish</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2 class="fade">Reviews</h2>
+      <p class="fade">Swap these with Google reviews later (layout is ready).</p>
+
+      <div class="reviews">
+        <div class="review fade">
+          <div class="stars">★★★★★</div>
+          <p><b>“Premium experience.”</b> Organized timeline, clean worksite, and beautiful finishes.</p>
+          <div class="who">— Jordan M.</div>
+        </div>
+        <div class="review fade">
+          <div class="stars">★★★★★</div>
+          <p><b>“Communication was excellent.”</b> Clear scope and no surprises mid-project.</p>
+          <div class="who">— Alexis R.</div>
+        </div>
+        <div class="review fade">
+          <div class="stars">★★★★★</div>
+          <p><b>“Detail-oriented.”</b> Tile, trim, paint—everything came out sharp.</p>
+          <div class="who">— Sam K.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inquire">
+    <div class="container">
+      <h2 class="fade">Request a consultation</h2>
+      <p class="fade">Tell us the basics and we’ll follow up with availability and next steps.</p>
+
+      <div class="form fade">
+        <form onsubmit="return false;">
+          <input placeholder="Full name" required />
+          <input placeholder="Phone number" required />
+          <input placeholder="Email" />
+          <input placeholder="City / Zip" />
+          <select>
+            <option>Project type</option>
+            <option>Kitchen remodel</option>
+            <option>Bathroom remodel</option>
+            <option>Whole-home</option>
+            <option>Addition</option>
+            <option>Commercial</option>
+            <option>Other</option>
+          </select>
+          <select>
+            <option>Budget range</option>
+            <option>$15k–$35k</option>
+            <option>$35k–$75k</option>
+            <option>$75k+</option>
+          </select>
+          <textarea placeholder="Describe your project (goals, style, timeline, constraints)"></textarea>
+          <button type="button" onclick="alert('Demo form: connect to Formspree/Google Forms later.')">Submit inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 BuildPro Luxury • Licensed & Insured • (555) 123-4567
+    </div>
+  </footer>
+
+  <script>
+    // Fade in on scroll
+    const els = document.querySelectorAll('.fade');
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting) e.target.classList.add('in');
+      }
+    }, {threshold:0.12});
+    els.forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>

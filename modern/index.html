@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BuildPro Construction | General Contractor</title>
+  <meta name="description" content="Licensed & insured general contractor. Remodels, additions, and commercial build-outs. Free estimates, clean job sites, quality finishes." />
+
+  <style>
+    :root{
+      --bg: #f6fbff;
+      --panel: #ffffff;
+      --text: #0b1220;
+      --muted: #52647a;
+      --line: #e7eff8;
+
+      --blue: #2b6ff7;   /* baby blue-ish */
+      --green:#22c55e;   /* clean green */
+      --earth:#f4efe6;   /* warm neutral */
+      --accent:#0ea5e9;  /* sky */
+      --radius: 18px;
+
+      --shadow: 0 18px 60px rgba(11,18,32,.10);
+      --shadow2: 0 26px 90px rgba(11,18,32,.14);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 520px at 10% -10%, rgba(43,111,247,.16), transparent 55%),
+        radial-gradient(1000px 520px at 90% 0%, rgba(34,197,94,.12), transparent 55%),
+        radial-gradient(900px 480px at 60% 110%, rgba(14,165,233,.10), transparent 55%),
+        var(--bg);
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 18px}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.82);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;gap:12px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:.2px;
+    }
+    .mark{
+      width:12px;height:12px;border-radius:6px;
+      background:linear-gradient(135deg,var(--blue),var(--green));
+      box-shadow:0 0 0 5px rgba(43,111,247,.10);
+    }
+    .links{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-weight:650;font-size:14px}
+    .links a{padding:8px 10px;border-radius:999px;transition:background .18s ease,color .18s ease}
+    .links a:hover{background:rgba(43,111,247,.10);color:#15335f}
+    .right{
+      display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    }
+    .phone{
+      font-weight:950;color:#0b1220;background:#fff;
+      border:1px solid var(--line);
+      padding:10px 12px;border-radius:999px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      border-radius:14px;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:950;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover{transform:translateY(-2px); box-shadow: var(--shadow)}
+    .btn.primary{
+      border:none;color:#fff;
+      background:linear-gradient(135deg,var(--blue),var(--green));
+    }
+
+    /* HERO */
+    .hero{padding:28px 0 14px}
+    .hero-card{
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:
+        linear-gradient(0deg, rgba(255,255,255,.84), rgba(255,255,255,.84)),
+        radial-gradient(900px 340px at 20% 20%, rgba(43,111,247,.18), transparent 55%),
+        radial-gradient(900px 340px at 85% 5%, rgba(34,197,94,.14), transparent 55%);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      padding:44px 22px 14px;
+      align-items:start;
+    }
+    @media (max-width: 940px){ .hero-grid{grid-template-columns:1fr} }
+
+    .kicker{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.76);
+      color:var(--muted);
+      font-size:13px;font-weight:750;
+      width: fit-content;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 0 5px rgba(34,197,94,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(34px, 4.3vw, 54px);
+      line-height:1.03;
+      letter-spacing:-.9px;
+    }
+    .lead{color:var(--muted);margin:0;max-width:65ch;font-size:15.5px;line-height:1.65}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+    .mini-proof{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:14px
+    }
+    .pill{
+      font-size:12px;font-weight:850;color:#0b1220;
+      padding:8px 10px;border-radius:999px;
+      background:rgba(34,197,94,.10);
+      border:1px solid rgba(34,197,94,.22);
+    }
+    .pill.blue{
+      background:rgba(43,111,247,.10);
+      border-color:rgba(43,111,247,.22);
+    }
+    .pill.earth{
+      background:rgba(244,239,230,.75);
+      border-color:rgba(206,196,178,.55);
+    }
+
+    /* Right hero panel */
+    .side{
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.86);
+      padding:16px;
+      box-shadow: 0 18px 50px rgba(11,18,32,.10);
+    }
+    .side h3{margin:0 0 8px;font-size:16px}
+    .check{display:flex;gap:10px;margin:10px 0;color:var(--muted);font-size:14px}
+    .check b{color:#0b1220}
+    .icon{
+      width:26px;height:26px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(43,111,247,.10);
+      border:1px solid rgba(43,111,247,.20);
+    }
+
+    /* Quick Estimate Bar */
+    .bar{
+      display:grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap:10px;
+      padding: 0 22px 22px;
+    }
+    @media (max-width: 940px){ .bar{grid-template-columns:1fr} }
+    .field{
+      display:flex;gap:10px;align-items:center;
+      padding:12px 12px;border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.90);
+      color:var(--muted);
+    }
+    .field input{
+      border:none;outline:none;background:transparent;width:100%;
+      font-size:14px;color:var(--text);
+    }
+    .go{
+      border:none;border-radius:16px;
+      padding:12px 16px;
+      font-weight:950;color:#fff;
+      background:linear-gradient(135deg,var(--blue),var(--green));
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .go:hover{transform:translateY(-2px); box-shadow: var(--shadow)}
+
+    /* Sections */
+    .section{padding:76px 0}
+    .section h2{
+      margin:0 0 10px;
+      font-size: clamp(24px, 3vw, 36px);
+      letter-spacing:-.4px;
+    }
+    .sub{color:var(--muted);margin:0;max-width:80ch;line-height:1.7}
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:16px;
+    }
+    .card{
+      background:rgba(255,255,255,.92);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 12px 34px rgba(11,18,32,.07);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .card:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow2);
+      border-color: rgba(43,111,247,.25);
+    }
+    .card h3{margin:0 0 8px}
+    .card p{margin:0;color:var(--muted);line-height:1.65}
+
+    /* Services icons */
+    .svc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .svc-ico{
+      width:40px;height:40px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(135deg, rgba(43,111,247,.14), rgba(34,197,94,.10));
+      border:1px solid rgba(43,111,247,.18);
+      font-size:18px;
+    }
+
+    /* Projects w/ filter */
+    .filter{
+      display:flex;gap:10px;flex-wrap:wrap;margin-top:14px
+    }
+    .chip{
+      padding:10px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:900;
+      color:#0b1220;
+      cursor:pointer;
+      transition: transform .16s ease, background .16s ease;
+    }
+    .chip:hover{transform:translateY(-2px);background:rgba(43,111,247,.08)}
+    .chip.active{
+      border:none;color:#fff;
+      background:linear-gradient(135deg,var(--blue),var(--green));
+    }
+
+    .projects{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:14px;
+    }
+    .project{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:linear-gradient(135deg, rgba(43,111,247,.12), rgba(34,197,94,.10));
+      padding:14px;
+      transition: transform .22s ease, box-shadow .22s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .project:hover{transform:translateY(-6px);box-shadow: var(--shadow)}
+    .thumb{
+      height:165px;border-radius:14px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.75), rgba(255,255,255,.22)),
+        radial-gradient(700px 220px at 30% 20%, rgba(255,255,255,.55), transparent 60%);
+      border:1px solid rgba(255,255,255,.40);
+    }
+    .project b{display:block;margin-top:10px}
+    .project span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+    .tagline{
+      position:absolute;top:12px;left:12px;
+      background:rgba(255,255,255,.86);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 10px;
+      font-weight:950;font-size:12px;color:#15335f;
+    }
+
+    /* Before/After (simple slider) */
+    .ba{
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:rgba(255,255,255,.92);
+      padding:16px;
+      box-shadow: 0 12px 34px rgba(11,18,32,.07);
+      margin-top:18px;
+      overflow:hidden;
+    }
+    .ba-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .ba-top p{margin:0;color:var(--muted)}
+    .ba-view{
+      margin-top:12px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      overflow:hidden;
+      position:relative;
+      height:240px;
+      background:linear-gradient(135deg, rgba(34,197,94,.16), rgba(43,111,247,.12));
+    }
+    .ba-before, .ba-after{
+      position:absolute;inset:0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.70), rgba(255,255,255,.18)),
+        radial-gradient(700px 260px at 30% 20%, rgba(255,255,255,.55), transparent 60%);
+    }
+    .ba-after{
+      clip-path: inset(0 0 0 50%);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.52), rgba(255,255,255,.12)),
+        radial-gradient(700px 260px at 70% 20%, rgba(255,255,255,.55), transparent 60%);
+    }
+    .ba-label{
+      position:absolute;top:12px;left:12px;
+      background:rgba(255,255,255,.86);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 10px;
+      font-weight:950;font-size:12px;color:#0b1220;
+    }
+    .ba-label.right{left:auto;right:12px}
+    .ba-range{width:100%;margin-top:12px}
+
+    /* Pricing */
+    .pricing{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap:16px;
+    }
+    .price{
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.92);
+      padding:18px;
+      box-shadow: 0 12px 34px rgba(11,18,32,.07);
+      position:relative;
+      overflow:hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .price:hover{transform:translateY(-6px);box-shadow: var(--shadow2)}
+    .price .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .price .badge{
+      font-size:12px;font-weight:950;color:#0b1220;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(245,158,11,.18);
+      border:1px solid rgba(245,158,11,.30);
+    }
+    .price h3{margin:0 0 8px}
+    .money{font-size:34px;font-weight:950;letter-spacing:-.6px;margin:6px 0}
+    .money span{font-size:13px;color:var(--muted);font-weight:800}
+    .list{margin:10px 0 0;padding:0;list-style:none;color:var(--muted)}
+    .list li{margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+    .tick{
+      width:18px;height:18px;border-radius:9px;
+      background:rgba(34,197,94,.14);
+      border:1px solid rgba(34,197,94,.25);
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;color:#166534;font-weight:950;margin-top:2px
+    }
+
+    /* Reviews */
+    .stars{color:#f59e0b;font-weight:950;letter-spacing:1px}
+    .who{margin-top:10px;font-size:13px;color:var(--muted)}
+
+    /* Quote form */
+    .form-wrap{
+      margin-top:16px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.92);
+      padding:18px;
+      box-shadow: 0 12px 34px rgba(11,18,32,.07);
+    }
+    form{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 940px){ form{grid-template-columns:1fr} }
+    input, select, textarea{
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-size:14px;
+    }
+    textarea{grid-column:1/-1;min-height:120px}
+    .submit{
+      grid-column:1/-1;
+      border:none;border-radius:14px;
+      padding:14px 16px;
+      font-weight:950;color:#fff;
+      background:linear-gradient(135deg,var(--blue),var(--green));
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .submit:hover{transform:translateY(-2px);box-shadow: var(--shadow)}
+
+    /* Footer */
+    footer{
+      margin-top:40px;
+      border-top:1px solid var(--line);
+      padding:34px 0;
+      color:var(--muted);
+      background:rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Fade-in animations */
+    .fade{
+      opacity:0;
+      transform: translateY(14px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade.in{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand"><span class="mark"></span> BuildPro Construction</div>
+
+      <div class="links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#estimate">Estimate</a>
+      </div>
+
+      <div class="right">
+        <div class="phone">(555) 123-4567</div>
+        <a class="btn primary" href="#estimate">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero">
+    <div class="hero-card">
+      <div class="hero-grid">
+        <div class="fade">
+          <div class="kicker"><span class="dot"></span> Licensed & insured • Clean job sites • Warranty-backed</div>
+          <h1>General contracting done the clean, professional way.</h1>
+          <p class="lead">
+            Remodels, additions, and commercial build-outs with clear scope, clean timelines, and quality finishes.
+            We’re built for homeowners and business owners who want it done right—without the stress.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#estimate">Request free estimate</a>
+            <a class="btn" href="#projects">See projects</a>
+          </div>
+
+          <div class="mini-proof">
+            <span class="pill">Permits handled</span>
+            <span class="pill blue">Transparent pricing</span>
+            <span class="pill earth">Premium finishes</span>
+          </div>
+        </div>
+
+        <div class="side fade">
+          <h3>Best for</h3>
+
+          <div class="check">
+            <div class="icon">🧱</div>
+            <div><b>Remodels</b><br><span style="color:var(--muted)">Kitchen, bath, basement, whole-home</span></div>
+          </div>
+          <div class="check">
+            <div class="icon">🏗️</div>
+            <div><b>Additions</b><br><span style="color:var(--muted)">Framing, structural, inspections</span></div>
+          </div>
+          <div class="check">
+            <div class="icon">🏢</div>
+            <div><b>Commercial</b><br><span style="color:var(--muted)">Build-outs, refreshes, punch lists</span></div>
+          </div>
+
+          <div style="margin-top:12px;color:var(--muted);font-size:13px;line-height:1.6">
+            Response time: <b style="color:#0b1220">within 24 hours</b><br>
+            Service area: <b style="color:#0b1220">Your County + nearby</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <div class="field"><span>📍</span><input id="qCity" placeholder="City / Zip" /></div>
+        <div class="field"><span>🛠️</span><input id="qType" placeholder="Project type (remodel, addition…)" /></div>
+        <button class="go" type="button" onclick="document.querySelector('#estimate').scrollIntoView({behavior:'smooth'})">
+          Get estimate →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <h2 class="fade">Services</h2>
+      <p class="sub fade">Clear services + strong proof convert best for contractors. Keep it simple and scannable.</p>
+
+      <div class="grid">
+        <div class="card fade">
+          <div class="svc-top">
+            <h3>Home Remodeling</h3>
+            <div class="svc-ico">🏠</div>
+          </div>
+          <p>Kitchens, baths, basements, flooring, paint, and finishes.</p>
+        </div>
+
+        <div class="card fade">
+          <div class="svc-top">
+            <h3>Additions</h3>
+            <div class="svc-ico">🏗️</div>
+          </div>
+          <p>Room additions, garages, structural upgrades, framing + inspections.</p>
+        </div>
+
+        <div class="card fade">
+          <div class="svc-top">
+            <h3>Commercial Build-outs</h3>
+            <div class="svc-ico">🏢</div>
+          </div>
+          <p>Tenant improvements, offices, retail refreshes, after-hours work.</p>
+        </div>
+
+        <div class="card fade">
+          <div class="svc-top">
+            <h3>Repairs & Upgrades</h3>
+            <div class="svc-ico">🧰</div>
+          </div>
+          <p>Damage repair, rebuilds, rot, trim upgrades, punch lists.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about" style="background:linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.72))">
+    <div class="container">
+      <h2 class="fade">About</h2>
+      <p class="sub fade">
+        We’re a licensed & insured general contractor focused on communication, clean job sites, and long-lasting results.
+        You get a clear scope, a real timeline, and a finish you’re proud of.
+      </p>
+
+      <div class="grid">
+        <div class="card fade">
+          <h3>Communication-first</h3>
+          <p>Daily progress updates and clear scope so you’re never guessing.</p>
+        </div>
+        <div class="card fade">
+          <h3>Clean job site standard</h3>
+          <p>We protect floors, control dust, and keep it professional.</p>
+        </div>
+        <div class="card fade">
+          <h3>Warranty-backed work</h3>
+          <p>We stand behind our workmanship and fix what’s needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="fade">Projects</h2>
+      <p class="sub fade">Filter by type (this is how a lot of contractor sites show proof quickly).</p>
+
+      <div class="filter fade" role="tablist" aria-label="Project filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="remodel">Remodel</button>
+        <button class="chip" data-filter="addition">Addition</button>
+        <button class="chip" data-filter="commercial">Commercial</button>
+      </div>
+
+      <div class="projects">
+        <div class="project fade" data-cat="remodel">
+          <div class="tagline">Remodel</div>
+          <div class="thumb"></div>
+          <b>Modern Kitchen Remodel</b>
+          <span>4–6 weeks • demo, cabinets, tile, lighting</span>
+        </div>
+
+        <div class="project fade" data-cat="remodel">
+          <div class="tagline">Remodel</div>
+          <div class="thumb"></div>
+          <b>Bathroom Upgrade</b>
+          <span>2–3 weeks • tile, fixtures, waterproofing</span>
+        </div>
+
+        <div class="project fade" data-cat="addition">
+          <div class="tagline">Addition</div>
+          <div class="thumb"></div>
+          <b>Room Addition + Framing</b>
+          <span>6–10 weeks • framing, permits, inspections</span>
+        </div>
+
+        <div class="project fade" data-cat="commercial">
+          <div class="tagline">Commercial</div>
+          <div class="thumb"></div>
+          <b>Retail Build-out</b>
+          <span>3–5 weeks • partitions, flooring, punch list</span>
+        </div>
+      </div>
+
+      <div class="ba fade">
+        <div class="ba-top">
+          <div>
+            <h3 style="margin:0 0 6px">Before / After preview</h3>
+            <p>Use this for a hero “transformation” moment (super popular for remodel pages).</p>
+          </div>
+          <div style="color:var(--muted);font-size:13px;font-weight:850">Drag slider ↔</div>
+        </div>
+
+        <div class="ba-view" id="baView">
+          <div class="ba-before"></div>
+          <div class="ba-after" id="baAfter"></div>
+          <div class="ba-label">Before</div>
+          <div class="ba-label right">After</div>
+        </div>
+
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing" style="background:linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.75))">
+    <div class="container">
+      <h2 class="fade">Pricing ranges</h2>
+      <p class="sub fade">Construction pricing varies. These ranges set expectations and reduce tire-kickers.</p>
+
+      <div class="pricing">
+        <div class="price fade">
+          <div class="top">
+            <h3>Small Projects</h3>
+            <div class="badge">Popular</div>
+          </div>
+          <div class="money">$2k–$10k <span>/ typical</span></div>
+          <ul class="list">
+            <li><span class="tick">✓</span> Repairs, punch lists, upgrades</li>
+            <li><span class="tick">✓</span> Paint, trim, flooring swaps</li>
+            <li><span class="tick">✓</span> Quick turnaround</li>
+          </ul>
+        </div>
+
+        <div class="price fade">
+          <div class="top">
+            <h3>Remodel</h3>
+            <div class="badge">Most common</div>
+          </div>
+          <div class="money">$12k–$75k <span>/ typical</span></div>
+          <ul class="list">
+            <li><span class="tick">✓</span> Kitchen / bath / basement</li>
+            <li><span class="tick">✓</span> Materials coordination</li>
+            <li><span class="tick">✓</span> Clean job site standard</li>
+          </ul>
+        </div>
+
+        <div class="price fade">
+          <div class="top">
+            <h3>Addition / Commercial</h3>
+            <div class="badge">Premium</div>
+          </div>
+          <div class="money">$45k+ <span>/ typical</span></div>
+          <ul class="list">
+            <li><span class="tick">✓</span> Permits + inspections</li>
+            <li><span class="tick">✓</span> Structural + framing scope</li>
+            <li><span class="tick">✓</span> Timeline + punch list</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <h2 class="fade">Reviews</h2>
+      <p class="sub fade">Add Google reviews later—this layout is ready.</p>
+
+      <div class="grid">
+        <div class="card fade">
+          <div class="stars">★★★★★</div>
+          <p><b>“Clear timeline and clean worksite.”</b> Communication was solid and the finish looked great.</p>
+          <div class="who">— Jordan M.</div>
+        </div>
+        <div class="card fade">
+          <div class="stars">★★★★★</div>
+          <p><b>“Estimate was accurate.”</b> No surprise costs and the crew was professional.</p>
+          <div class="who">— Alexis R.</div>
+        </div>
+        <div class="card fade">
+          <div class="stars">★★★★★</div>
+          <p><b>“Quality details.”</b> Tile lines, trim, and paint were clean and sharp.</p>
+          <div class="who">— Sam K.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTIMATE -->
+  <section class="section" id="estimate">
+    <div class="container">
+      <h2 class="fade">Request a free estimate</h2>
+      <p class="sub fade">Collect the details contractors need: project type, location, timeline, budget range.</p>
+
+      <div class="form-wrap fade">
+        <form onsubmit="return false;">
+          <input placeholder="Full name" required />
+          <input placeholder="Phone number" required />
+          <input placeholder="Email" />
+          <input placeholder="City / Zip" />
+          <select>
+            <option>Project type</option>
+            <option>Kitchen remodel</option>
+            <option>Bathroom remodel</option>
+            <option>Basement finish</option>
+            <option>Addition</option>
+            <option>Commercial build-out</option>
+            <option>Repair / upgrade</option>
+            <option>Other</option>
+          </select>
+          <select>
+            <option>Timeline</option>
+            <option>ASAP</option>
+            <option>1–2 months</option>
+            <option>3–6 months</option>
+            <option>6+ months</option>
+          </select>
+          <select>
+            <option>Budget range</option>
+            <option>$2k–$10k</option>
+            <option>$10k–$25k</option>
+            <option>$25k–$75k</option>
+            <option>$75k+</option>
+          </select>
+          <select>
+            <option>Preferred contact</option>
+            <option>Call</option>
+            <option>Text</option>
+            <option>Email</option>
+          </select>
+          <textarea placeholder="Describe the project (measurements, materials, goals, problems to solve)"></textarea>
+          <button class="submit" type="button" onclick="alert('Demo form: connect to Formspree/Google Forms later.')">
+            Send request
+          </button>
+        </form>
+
+        <p style="margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.6">
+          Demo form only. Later we can connect this to Formspree / Google Forms so leads go to email automatically.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <b style="color:#0b1220">BuildPro Construction</b> • Licensed & Insured • (555) 123-4567 • info@buildpro.com
+      <br><br>
+      © 2026 BuildPro Construction
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const els = document.querySelectorAll('.fade');
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting) e.target.classList.add('in');
+      }
+    }, {threshold:0.12});
+    els.forEach(el=>io.observe(el));
+
+    // Project filters
+    const chips = document.querySelectorAll('.chip');
+    const projects = document.querySelectorAll('.project');
+    chips.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        chips.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        projects.forEach(p=>{
+          const cat = p.dataset.cat;
+          const show = (f === 'all' || f === cat);
+          p.style.display = show ? '' : 'none';
+        });
+      });
+    });
+
+    // Before/After slider (clip-path)
+    const range = document.getElementById('baRange');
+    const after = document.getElementById('baAfter');
+    function setBA(v){
+      after.style.clipPath = `inset(0 0 0 ${v}%)`;
+    }
+    setBA(range.value);
+    range.addEventListener('input', (e)=>setBA(e.target.value));
+  </script>
+</body>
+</html>
